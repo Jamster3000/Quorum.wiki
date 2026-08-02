@@ -1,30 +1,53 @@
-# Modular Architecture
+# Server Architecture
 
-The `/server` for quorum follows a "modular architecture" pattern. There are three separate parts. These are important to understand the difference as they do not serve the exact same purpose.
+Quorum's server follows a **modular architecture**, divided into three distinct components. Each serves a unique purpose, and understanding their roles is critical for development, deployment, and usage.
 
 ---
 
-## Quorum-public
-This module is the public server. All user's clients will connect to this fairly often. This server is only hosted once. No user should be able to host this as production.
+## Quorum-Public
+The **public server** module is the central hub for Quorum. All user clients connect to this server, which is **hosted once** by the project maintainers. Users **cannot** host this as a production server themselves.
 
-This includes all of the following features/data/sections of Quorum (and more not mentioned here)
-- All user accounts, user settings, user profiles and anything else user based.
-- Groups/communities
-- DMs
+### Features
+This module includes:
+- User accounts, settings, and profiles.
+- Groups and communities.
+- Direct Messages (DMs).
 
-The public module is specifically only for code that is part of the public server.
+> **Note**: This module contains **only** the code required for the public server.
 
-## Quorum-private
-This module is the private server. This can be hosted by many users as "self hostable". This is intentionally built for users to self host this themselves with the least effort or technical skills required.
+## Quorum-Private
+The **private server** module is designed for **self-hosting**. Users can host their own instances of this server with minimal effort or technical knowledge.
 
-The purpose of this module is for users to setup their own group or community that isn't hosted or connected to the public server. This can be for users that may prefer having data more private or perhaps don't trust a public server. The public server has no connected to the private server and will have no idea that it exists.
+### Purpose
+This module allows users to:
+- Host their own groups or communities **independently** of the public server.
+- Maintain full control over their data (e.g., for privacy or trust reasons).
 
-This private module consists of code ONLY related to the private server.
+The public server **has no connection** to any private server instances and is unaware of their existence.
 
-> Thought here are two variations of the server (public and private) on the client side, groups/communities will work seamless, without any warning or confirmation, you wouldn't know whether you are active/joining a group hosted on public or private server (please note Quorum will ALWAYS make this clear whether the group/community is public or private hosted).
+### Client-Side Behavior
+While there are two server variations (public and private), the client-side experience is **seamless**:
+- Users can join groups/communities hosted on **either** server type.
+- Quorum **always** clarifies whether a group/community is hosted on a public or private server.
 
-## Quorum-core
-This module is the core of both public and private. This includes shared code that both the public and private server uses. 
-This cannot be hosted in anyway as it lacks the proper full features to do so. The purpose of this is to reduce the amount of repeated code between public and private server module.
+> **Note**: This module contains **only** the code required for the private server.
 
-For instance, for both modules, the start up are identically the same. Using this core module means the code can be shared between both public and private without needing a duplicate or maintain a second copy of the same code.
+## Quorum-Core
+The **core module** contains **shared code** used by both the public and private servers. It **cannot** be hosted independently, as it lacks the full features required to function as a standalone server.
+
+### Purpose
+This module:
+- Reduces code duplication between `Quorum-Public` and `Quorum-Private`.
+- Centralizes shared logic (e.g., server startup, utilities, or data models).
+
+> **Example**: Both public and private servers use identical startup processes. By placing this code in `Quorum-Core`, it avoids duplication and simplifies maintenance.
+
+---
+
+### Summary Table
+
+Module | Purpose | Hosting | Key Features
+-- | -- | -- | --
+Quorum-Public | Central hub for all users | Single instance | User accounts, groups, DMs
+Quorum-Private | Self-hosted communities/groups | User-hosted | Privacy, independence
+Quorum-Core | Shared logic for both servers | Not hostable | Code reuse, startup logic
