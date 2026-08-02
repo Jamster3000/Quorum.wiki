@@ -13,3 +13,13 @@ If you need to convert a `.ttf` font file to `.woff2`, use the following command
 
 ```bash
 py -m fontTools.ttLib.woff2 compress Outfit.ttf
+
+---
+
+### Notes
+Replace `Outfit.ttf` with the font name file.
+
+Ensure you have the [fontTools](https://github.com/fonttools/fonttools) Python package installed. Install it using:
+```
+pip install fontTools
+```
