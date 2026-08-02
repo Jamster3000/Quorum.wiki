@@ -11,8 +11,9 @@ Quorum's client uses **`.woff2` (Web Open Font Format 2)** for all fonts instead
 
 If you need to convert a `.ttf` font file to `.woff2`, use the following command:
 
-```bash
+```
 py -m fontTools.ttLib.woff2 compress Outfit.ttf
+```
 
 ---
 
