@@ -4,6 +4,7 @@
 ---
 ### Server
 - [[Server-Architecture-Overview]]
+- [[API-Reference]]
 
 ---
 ### Client
