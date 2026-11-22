@@ -6,6 +6,7 @@
 - [[Server-Architecture-Overview]]
 - [[API-Reference]]
 - [[Commands]]
+- [[Server Configuration]]
 
 ---
 ### Client
