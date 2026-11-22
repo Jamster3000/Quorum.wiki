@@ -5,6 +5,7 @@
 ### Server
 - [[Server-Architecture-Overview]]
 - [[API-Reference]]
+- [[Commands]]
 
 ---
 ### Client
