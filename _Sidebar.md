@@ -2,6 +2,13 @@
 - [[Home]]
 
 ---
+### Contributing
+- [[Code-Style]]
+- [[Documentation-Comments]]
+- [[SurrealQL-Conventions]]
+- [[Commit-Messages]]
+
+---
 ### Server
 - [[Server-Architecture-Overview]]
 - [[API-Reference]]
