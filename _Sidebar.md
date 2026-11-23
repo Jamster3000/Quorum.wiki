@@ -2,6 +2,12 @@
 - [[Home]]
 
 ---
+### Project
+- [[Goals]]
+- [[Wireframes]]
+- [[Federation]]
+
+---
 ### Contributing
 - [[Code-Style]]
 - [[Documentation-Comments]]
