@@ -54,7 +54,7 @@ db:delete | Deletes ALL database data after confirmation | db:delete | yes | yes
 This will walk through how to add an example command. 
 
 ## Step 1 - write a handler for the command to call
-Handlers live in the binary that they're for. Shared handlers go in `quorum-core/src/cli`. Either in an excluding file there or a new file. For example a command that's called with `server:X` will go in `/src/cli/server.rs` where as an entirely new command might want a new `.rs` file in `/src/cli`.
+Handlers live in the binary that they're for. Shared handlers go in `quorum-core/src/cli/commands`. Either in an excluding file there or a new file. For example a command that's called with `server:X` will go in `/src/cli/commands/server.rs` where as an entirely new command might want a new `.rs` file in `/src/cli/commands`.
 
 ### Handler format
 The handler function is just a function like any other, just with a few minor important things to note.
@@ -67,9 +67,9 @@ What command you write depends entirely on which binary needs the command.
 
 Command needed by | Register the row in
 -- | --
-Both servers | CORE_COMMANDS, in server/quorum-core/src/cli/mod.rs
-Public server only | PUBLIC_COMMANDS, in server/quorum-public/src/cli/mod.rs
-Private server only | PRIVATE_COMMANDS, in server/quorum-private/src/cli/mod.rs
+Both servers | CORE_COMMANDS, in server/quorum-core/src/cli/commands_list.rs
+Public server only | PUBLIC_COMMANDS, in server/quorum-public/src/cli/commands_list.rs
+Private server only | PRIVATE_COMMANDS, in server/quorum-private/src/cli/commands_list.rs
 
 To add a row to the static table of commands, use the `cmd!` macro, for example:
 
