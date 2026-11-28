@@ -1,24 +1,38 @@
-The server's configurations use a macro to build the server configurations. See [config_schema.rs](https://github.com/Jamster3000/Quorum/edit/main/server/quorum-core/src/utility/config_schema.rs) for the actual configuration defaults.
+# Server Configuration
 
-These defaults are only used for the creation of `secrets.enc`, which are then copied into that encrypted file. After which, the admin/owner of the running instance of the Quorum server will be able to change those in server configs through the server commands.
+The server's configuration lives in a single encrypted file: `secrets.enc` (AES-256-GCM). it is created on first server start and decrypted with the admin's passphrase at every startup. 
 
-> Note: For development, changing these config files only takes affect when a new `secrets.enc` file is being created on server start. 
+Configuration is **schema-driven** in the same way commands are **table-driven**. Every config field is declared exactly once - as a row in the `define_config_schema!` table in `quorum-core/src/untility/config_schema.rs` and everything else is generated from that row. 
 
-## Adding a new config
+## What configs are
+
+Configs in `config_schema.rs` are the source of truth for what configuration of any server should look like. Any `secrets.enc` file that is missing any keys that are expected to be in config will automatically write.
+
+## Where configuration lives
+
+| File | Responsibility |
+| --- | --- |
+| `server/quorum-core/src/utility/config_schema.rs` | The schema. Single source of truth — the `define_config_schema!` table. |
+| `server/quorum-core/src/utility/config.rs` | Runtime logic: loading, hot-reload, updating. Never lists fields itself. |
+| `server/quorum-core/src/cli/commands/config.rs` | Shared handlers for `config`, `config:reload` and `config:reset`. Fully schema-driven. |
+| `server/quorum-core/src/utility/secrets.rs` | Encryption/decryption of `secrets.enc`, passphrase prompting, first-run setup wizard. |
+
+## The schema row
+
+Each config is one line inside the `define_config_schema!` call.
+
+> `define_config_schema!` includes `#[rustfmt:skip]` to stop FMT from trying to format this into a mess.
+
 ```rust
-    server_port, u16, 3000, "HTTP port the server binds to (e.g. 3000)",
-    server_host, String, "127.0.0.1".to_string(), "IP address the server binds to (e.g. 127.0.0.1 or 0.0.0.0)",
-    server_url, String, "http://127.0.0.1:3000".to_string(), "Full server URL including protocol and port",
+server_port, u16, 3000, "Server", false, "HTTP port the server binds to (e.g. 3000)",
+jwt_secret, String, "default-insecure-secret".to_string(), "Authentication", true, "Secret key used to sign and verify JWT tokens",
 ```
 
-<img width="1152" height="324" alt="image" src="https://github.com/user-attachments/assets/82e10a89-8413-43da-bd62-5690eda71a6a" />
-
-> Above is an example of what it may look like for referencing.
-
-Inside of [config_schema.rs](https://github.com/Jamster3000/Quorum/edit/main/server/quorum-core/src/utility/config_schema.rs), there is the macro call for `define_config_schema!` where configs are initiated.
-
-Each config is on their own line. Four parts of information are needed per config, separated by commas
-1. variable/name of the config - Used for referencing the config and getting the name.
-2. Data type - the valid rust data type.
-3. Value of the config
-4. Description of what the config is - used for server commands to understand what configs are available and what they are for.
+| Field | Meaning |
+| --- | --- |
+| `name` | Rust field name on `ConfigFields`, and the key used in commands (e.g. `server_port`). |
+| `type` | Any type implementing `FromStr + Serialize + Deserialize` (`u16`, `bool`, `String`, ...). |
+| `default` | Default value or expression. Used when `secrets.enc` is created, and by `config:reset`. |
+| `section` | Grouping shown in `config show` / `config keys`. Sections appear in first-appearance order. |
+| `sensitive` | `true` masks the value in `config show` and `config <key>` (first 4 characters only). |
+| `description` | Shown by `config keys` and `config <key>`, and becomes the field's doc comment. |
