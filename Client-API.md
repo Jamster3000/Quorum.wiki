@@ -1,5 +1,3 @@
-# Client API
-
 This page documents `$lib/api` - the client's API layer. This is the only place svelte frontend talks to the Rust/Tauri backend: every function wraps a Tauri `invoke` call to a Rust commmand (`src-tauri/`), which in turn talks to the Quorum server (See [[API-Reference]] for the HTTP endpoints).
 
 ---
