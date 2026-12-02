@@ -1,5 +1,3 @@
-# Server API Reference
-
 This page documents all HTTP/S endpoints for Quorum's **public** and **private** server modules.
 
 ---
