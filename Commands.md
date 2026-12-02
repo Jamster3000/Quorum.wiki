@@ -1,4 +1,3 @@
-# Server Commands
 Quorum server includes a built-in operator CLI. While the server is running, the terminal will show a `>` that commands can be typed into to view stats, manage the database, change settings, authenticate and shut down the server. The server itself keeps running while commands execute - the CLI runs on its own thread and only interacts with the server through an explicit command.
 
 ## What commands are
