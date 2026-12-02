@@ -1,5 +1,3 @@
-# Federation
-
 > **Status** Most of this page is in design/development and currently not functional entirely.
 
 Federation lets a group run on its own private server while its members still use the public server to sign in. The aim is that people can move between public and private groups seamlessly with the same account.
