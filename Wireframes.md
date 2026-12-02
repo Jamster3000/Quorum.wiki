@@ -1,5 +1,3 @@
-# Wireframes
-
 These wireframes were used to work out the structure and layout. They are not the final design, and the colours shown don't reflect the final look.
 
 A "group" can have one or more "spaces". The spaces shown may not reach the final product. Some wireframes may also not come close to reaching final product.
