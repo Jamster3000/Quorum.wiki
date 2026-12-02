@@ -80,3 +80,15 @@ The store-then-revoke ordering is deliberate: if the server crashes between the 
 # Reuse detection
 
 Because refresh tokens are single-use, presenting an already-revoked refresh token means it was used twice - the client's copy was rotated away, which means only a thief could still have the old one.
+
+---
+
+# Diagram of how the whole process flows
+
+## Client side
+
+<img width="687" height="1002" alt="Clientside token handling" src="https://github.com/user-attachments/assets/e218776b-6e98-477e-a989-8be8a7a61a35" />
+
+## Server side
+
+<img width="499" height="592" alt="server side token handling" src="https://github.com/user-attachments/assets/2ebff659-3ccf-4567-a7e2-1584d353ef8d" />
