@@ -1,5 +1,3 @@
-# SurrealQL Conventions
-
 These conventions apply to all `.surql` files. Those files are used when there are a large number of queries to run, such as `initial.surql`.
 
 ## Naming
