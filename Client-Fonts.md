@@ -1,5 +1,3 @@
-# Client Fonts
-
 Quorum's client uses **`.woff2` (Web Open Font Format 2)** for all fonts instead of the traditional `.ttf` (TrueType Font) format. This choice is made for the following reasons:
 
 - **Performance**: `.woff2` is optimized for web delivery, reducing load times.
