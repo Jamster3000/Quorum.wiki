@@ -1,4 +1,3 @@
-# Goals
 Quorum is a real chat platform. It was inspired by Discord and shaped by feedback about privacy, security, and performance. Three goals guide the architecture of Quorum.
 
 ## Privacy
