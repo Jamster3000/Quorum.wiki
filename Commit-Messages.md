@@ -1,5 +1,3 @@
-# Commit Messages
- 
 Use clear, imperative commit messages. No strict format is enforced, but keep them descriptive enough that the history is readable.
  
 ## Good
