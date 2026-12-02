@@ -1,5 +1,3 @@
-# Documentation Comments
- 
 Documentation comments are required for all Rust and TypeScript code. They are not enforced in Svelte or HTML files. Comment where it helps, but there is no mandatory format there.
  
 ## Rust: File Headers
