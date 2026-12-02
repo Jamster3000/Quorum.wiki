@@ -1,5 +1,3 @@
-# Server Architecture
-
 Quorum's server follows a **modular architecture**, divided into three distinct components. Each serves a unique purpose, and understanding their roles is critical for development, deployment, and usage.
 
 ---
