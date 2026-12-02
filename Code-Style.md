@@ -1,5 +1,3 @@
-# Code Style
-
 Run the checks before pushing. CI runs the same commands on every pull request, so this saves you a failed build.
 
 ## Client
