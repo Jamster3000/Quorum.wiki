@@ -1,5 +1,3 @@
-# Server Configuration
-
 The server's configuration lives in a single encrypted file: `secrets.enc` (AES-256-GCM). it is created on first server start and decrypted with the admin's passphrase at every startup. 
 
 Configuration is **schema-driven** in the same way commands are **table-driven**. Every config field is declared exactly once - as a row in the `define_config_schema!` table in `quorum-core/src/untility/config_schema.rs` and everything else is generated from that row. 
