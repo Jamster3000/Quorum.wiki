@@ -40,7 +40,7 @@ Every function needs a `///` doc comment. Public functions need every applicable
 /// * `token` - The raw JWT string, typically extracted from the `Authorization` header.
 /// * `secret` - The HMAC secret used to verify the token signature.
 ///
-/// # Return
+/// # Returns
 /// Returns `Claims` on success containing the user ID and token metadata.
 /// Returns an error if validation fails for any reason.
 ///
