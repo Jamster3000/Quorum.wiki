@@ -20,6 +20,7 @@
 - [[API-Reference]]
 - [[Commands]]
 - [[Server Configuration]]
+- [[Federation]]
 
 ---
 ### Client
