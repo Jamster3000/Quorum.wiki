@@ -84,7 +84,7 @@ fn extract_bearer(header: &str) -> Result<&str, AuthError> {
 | `# Errors` | if returns `Result` | if returns `Result` |
 | `# Panics` | if can panic | if can panic |
 | `# Arguments` | always | always |
-| `# Return` | always | always |
+| `# Returns` | always | always |
 | `# Example` | always | omit |
  
 ## TypeScript: File Headers
