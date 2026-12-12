@@ -26,3 +26,4 @@
 ### Client
 - [[Client-Fonts]]
 - [[Client-API]]
+- [[Side-Panels]]
