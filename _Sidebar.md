@@ -27,3 +27,4 @@
 - [[Client-Fonts]]
 - [[Client-API]]
 - [[Side-Panels]]
+- [[Modals]]
